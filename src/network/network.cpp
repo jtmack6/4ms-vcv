@@ -2,8 +2,14 @@
 #include <string>
 #include <vector>
 
-#include <openssl/crypto.h>
-#define CURL_STATICLIB
+// Cardinal local: openssl/crypto.h was included upstream but no openssl
+// symbol is actually referenced in this file (curl's SSL verify option is
+// configured via CURLOPT_SSL_VERIFYPEER, which is part of libcurl proper).
+// Removing the include avoids forcing openssl as a build dep.
+// #include <openssl/crypto.h>
+// Cardinal local: drop CURL_STATICLIB so we link against the system
+// libcurl dylib that ships with macOS.
+// #define CURL_STATICLIB
 #include <curl/curl.h>
 
 #include <asset.hpp>
